@@ -1,0 +1,12 @@
+# Re-hide the upstream sway session after an install/upgrade restores /usr/share/wayland-sessions/sway.desktop.
+# Keeps "Kiro Sway" the only selectable sway entry. See /usr/bin/kiro-sway-hide-upstream-session.
+[Trigger]
+Operation = Install
+Operation = Upgrade
+Type = Path
+Target = usr/share/wayland-sessions/sway.desktop
+
+[Action]
+Description = Hiding upstream sway session (Kiro Sway is the supported entry)...
+When = PostTransaction
+Exec = /usr/bin/kiro-sway-hide-upstream-session
