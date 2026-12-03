@@ -3,6 +3,25 @@
 All notable changes to **kiro-sway** are documented here.
 Format: one dated entry per day (`YYYY.MM.DD`), newest first.
 
+## 2026.12.03
+
+### What Changed
+- New testing twin `kiro-sway-nemesis` (opt-in, not on any ISO), cloned with full history from
+  production `4ed52c5`. First change: a user without the edition's config (made before it was installed, or a
+  deleted folder) gets it at login; before, sway then runs on /etc/sway/config, without Kiro's config.
+
+### Technical Details
+- its own session entry "Kiro Sway" (`usr/share/wayland-sessions/kiro-sway.desktop` → `usr/bin/kiro-sway-session`)
+  seeds `.config/sway .config/waybar/config-sway.jsonc` with `kiro-seed-config`, exports `DESKTOP_SESSION=sway` and execs sway; the upstream entry
+  is hidden (`kiro-sway-hide-upstream-session` + pacman hook; the recipe's `.install` hides on install, un-hides on removal).
+
+### Files Modified
+- `usr/bin/kiro-sway-session`
+- `usr/bin/kiro-sway-hide-upstream-session`
+- `usr/share/wayland-sessions/kiro-sway.desktop`
+- `usr/share/libalpm/hooks/kiro-sway-hide-upstream-session.hook`
+- `CLAUDE.md`, `README.md`, `CHANGELOG.md`
+
 ## 2026.11.01
 
 ### The waybar clock follows the system language

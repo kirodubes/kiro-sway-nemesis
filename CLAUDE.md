@@ -1,5 +1,18 @@
 # kiro-sway — Claude project instructions
 
+**This is kiro-sway-nemesis, the testing twin of `~/KIRO/kiro-sway`** (cloned with full history from production `4ed52c5`,
+2026-12-03). Package `kiro-sway-nemesis` (recipe `~/KIRO-PKG-BUILD-APPS/kiro-sway-nemesis`, flow `flow-kiro-sway-nemesis`,
+nemesis_repo) provides/conflicts `kiro-sway`: an opt-in swap, never on an ISO list. Every change to this edition is
+tested here first (Erik, 2026-12-03: a `-nemesis` twin for every tiling WM). **Hold:** nothing goes to production
+until Erik promotes all KiroTux ISOs at once, after considerable testing.
+
+**Sync production → twin before every flow:** `git fetch production && git merge production/main` (remote
+`production` = `~/KIRO/kiro-sway`). **Differs from production:** its own session entry "Kiro Sway" (`usr/share/wayland-sessions/kiro-sway.desktop` → `usr/bin/kiro-sway-session`)
+  seeds `.config/sway .config/waybar/config-sway.jsonc` with `kiro-seed-config`, exports `DESKTOP_SESSION=sway` and execs sway; the upstream entry
+  is hidden (`kiro-sway-hide-upstream-session` + pacman hook; the recipe's `.install` hides on install, un-hides on removal). Study: Kiro-HQ
+`STUDIES/TWM-CONFIG-FOLDER-STUDY.md`; test plan `Kirotux/TWM-TWINS-TESTPLAN.md`. **Break test** every round:
+`~/.bin/kirotux-break-test.sh --host <box-ip> kiro-sway-nemesis`.
+
 ## Overview
 Config package for the **Kiro sway edition** — the rock-solid i3-style tiler of the KIROTUX Wayland
 line (sibling to [kiro-hyprland](../kiro-hyprland/CLAUDE.md)). Public, open-core, shipped via
