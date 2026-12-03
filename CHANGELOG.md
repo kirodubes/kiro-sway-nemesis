@@ -6,16 +6,19 @@ Format: one dated entry per day (`YYYY.MM.DD`), newest first.
 ## 2026.12.03
 
 ### What Changed
+- **The new ohmychadwm keys** (MASTER_TODO P2 "Wayland keybindings", twin first): 11 new binds, only where free, never overwriting: super+K cheatsheet, super+shift+F/B/N/M files, browser, editor, spotify; super+ctrl+A volume control; super+ctrl+shift+A AI agent (`claude` in alacritty); super+ctrl+L lock; alt+volume keys 1%; XF86AudioMicMute. `keybindings.txt` updated.
 - New testing twin `kiro-sway-nemesis` (opt-in, not on any ISO), cloned with full history from
   production `4ed52c5`. First change: a user without the edition's config (made before it was installed, or a
   deleted folder) gets it at login; before, sway then runs on /etc/sway/config, without Kiro's config.
 
 ### Technical Details
+- Keys: one block at the end of `config.d/60-keybindings`, `bindsym` with the edition variables (`$keybindings`, `$files`, `$editor`, `$term`); volume keys `--locked` like the existing ones. Lock = `loginctl lock-session`, so hypridle runs its lock_cmd (hyprlock); mic and volume through `wpctl`, like the existing audio keys.
 - its own session entry "Kiro Sway" (`usr/share/wayland-sessions/kiro-sway.desktop` → `usr/bin/kiro-sway-session`)
   seeds `.config/sway .config/waybar/config-sway.jsonc` with `kiro-seed-config`, exports `DESKTOP_SESSION=sway` and execs sway; the upstream entry
   is hidden (`kiro-sway-hide-upstream-session` + pacman hook; the recipe's `.install` hides on install, un-hides on removal).
 
 ### Files Modified
+- `etc/skel/.config/sway/config.d/60-keybindings`, `etc/skel/.config/sway/keybindings.txt`
 - `usr/bin/kiro-sway-session`
 - `usr/bin/kiro-sway-hide-upstream-session`
 - `usr/share/wayland-sessions/kiro-sway.desktop`
