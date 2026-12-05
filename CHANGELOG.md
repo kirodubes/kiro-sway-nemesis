@@ -25,7 +25,7 @@ Format: one dated entry per day (`YYYY.MM.DD`), newest first.
 
 ### Files Modified
 - `usr/bin/kiro-sway-session`, `etc/skel/.config/sway/config.d/60-keybindings`, `etc/skel/.config/sway/config`, `etc/skel/.config/sway/config.d/50-window-rules`, `etc/skel/.config/sway/rofi/` (new: `launcher2.rasi`, `colors.rasi` from kiro-leftwm), `etc/skel/.config/waybar/config-sway.jsonc`, `etc/skel/.config/sway/config.d/40-autostart`, `etc/skel/.config/sway/config.d/20-output`
-- , 
+- `etc/skel/.config/sway/config.d/60-keybindings`, `etc/skel/.config/sway/keybindings.txt`
 
 ## 2026.12.03
 
