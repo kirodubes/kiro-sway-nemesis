@@ -9,7 +9,7 @@ until Erik promotes all KiroTux ISOs at once, after considerable testing.
 **Sync production → twin before every flow:** `git fetch production && git merge production/main` (remote
 `production` = `~/KIRO/kiro-sway`). **Differs from production:** its own session entry "Kiro Sway" (`usr/share/wayland-sessions/kiro-sway.desktop` → `usr/bin/kiro-sway-session`)
   seeds `.config/sway .config/waybar/config-sway.jsonc` with `kiro-seed-config`, exports `DESKTOP_SESSION=sway` and execs sway; the upstream entry
-  is hidden (`kiro-sway-hide-upstream-session` + pacman hook; the recipe's `.install` hides on install, un-hides on removal). Study: Kiro-HQ
+  is hidden (`kiro-sway-hide-upstream-session` + pacman hook; the recipe's `.install` hides on install, un-hides on removal). Also (2026-12-05): the session writes the installer keyboard layout (`/etc/vconsole.conf`) into `config.d/10-input`; digit binds use `bindsym --to-code`. Study: Kiro-HQ
 `STUDIES/TWM-CONFIG-FOLDER-STUDY.md`; test plan `Kirotux/TWM-TWINS-TESTPLAN.md`. **Break test** every round:
 `~/.bin/kirotux-break-test.sh --host <box-ip> kiro-sway-nemesis`.
 
