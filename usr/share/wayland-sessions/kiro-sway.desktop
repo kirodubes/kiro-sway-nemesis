@@ -1,0 +1,6 @@
+[Desktop Entry]
+Name=Kiro Sway
+Comment=Kiro Sway edition (sway with Kiro's config, created at login when missing)
+Exec=kiro-sway-session
+Type=Application
+DesktopNames=sway

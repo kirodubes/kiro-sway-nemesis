@@ -3,6 +3,34 @@
 All notable changes to **kiro-sway** are documented here.
 Format: one dated entry per day (`YYYY.MM.DD`), newest first.
 
+## 2026.12.08
+
+### What Changed
+- **Own "Kiro Sway" login entry.** It creates the config folder at login when it is missing (a desktop installed after the user was made never got it from skel), and the plain upstream entry is hidden by a pacman hook.
+- Keys from ohmychadwm; app menu with leftwm's rofi launcher; pavucontrol tiles.
+- Keyboard follows the layout picked in the installer; workspace keys use keycodes and work on Belgian AZERTY.
+- Reload closes the old waybar and no longer starts a second swaybg; Super+Ctrl+L opens the lock-screen wallpaper picker.
+
+### Technical Details
+- Promoted from the testing twin kiro-sway-nemesis (a0efb95): its tested files copied in, not merged, so the twin's docs and package name stay there.
+- Recipe (KIRO-PKG-BUILD-APPS): the `usr/` copy step and a new `kiro-sway.install` (hide step).
+- Tested on the twin on picard and riker (logins as new and existing users, break test, ATT install test 2026-12-08).
+
+### Files Modified
+- `etc/skel/.config/sway/config`
+- `etc/skel/.config/sway/config.d/20-output`
+- `etc/skel/.config/sway/config.d/40-autostart`
+- `etc/skel/.config/sway/config.d/50-window-rules`
+- `etc/skel/.config/sway/config.d/60-keybindings`
+- `etc/skel/.config/sway/keybindings.txt`
+- `etc/skel/.config/sway/rofi/colors.rasi`
+- `etc/skel/.config/sway/rofi/launcher2.rasi`
+- `etc/skel/.config/waybar/config-sway.jsonc`
+- `usr/bin/kiro-sway-hide-upstream-session`
+- `usr/bin/kiro-sway-session`
+- `usr/share/libalpm/hooks/kiro-sway-hide-upstream-session.hook`
+- `usr/share/wayland-sessions/kiro-sway.desktop`
+
 ## 2026.11.01
 
 ### The waybar clock follows the system language
